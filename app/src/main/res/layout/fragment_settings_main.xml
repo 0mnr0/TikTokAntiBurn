@@ -207,6 +207,18 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/DefaultVisibilityTimerTitle" />
 
+            <TextView
+                android:id="@+id/timerWarnMsg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.75"
+                android:background="@drawable/inline_setting"
+                android:padding="10dp"
+                android:text="@string/timerWarnMessage"
+                android:textColor="@color/SheetForeground"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/DefaultVisibilityTimerSlider" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <View

@@ -109,7 +109,7 @@
     <string name="LockTimerTitle_Format">%1$s — %2$d мин.</string>
     <string name="AlphaValueProblem">"Android 12 и выше, \"в целях безопасности\" в этом режиме, ограничивает непрозрачность элементов делая их прозрачными на 20%. "</string>
     <string name="VisibilityTimerText">Время скрытия: %1$.1f с</string>
-    <string name="VisibilityTiimerSettingsTitle">Время скрытия:</string>
+    <string name="VisibilityTiimerSettingsTitle">Стандартное время скрытия:</string>
     <string name="VisibilityTiimerSettingsTooltip">с</string>
     <string name="ToggleBlocksButtonTitle">Кнопка отключения блоков</string>
     <string name="ToggleBlocksButtonDesc">Показывает перемещаемую кнопку поверх TikTok. Нажмите на неё, чтобы скрыть или снова показать все блоки</string>
@@ -127,4 +127,5 @@
     <string name="Settings_MENU_ExportError">Не удалось экспортировать настройки</string>
     <string name="Settings_MENU_ImportSuccess">Настройки импортированы</string>
     <string name="Settings_MENU_ImportError">Не удалось импортировать настройки: неверный файл</string>
+    <string name="timerWarnMessage">Этот параметр задаёт время скрытия по умолчанию. При создании кастомных блоков время скрытия по умолчанию берётся из этого поля. А так-же параметр будет задавать время скрытия если были ошибки в сохранении параметров</string>
 </resources>

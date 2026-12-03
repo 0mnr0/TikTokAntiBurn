@@ -112,7 +112,7 @@
     <string name="LockTimerTitle_Format">%1$s — %2$d min.</string>
     <string name="AlphaValueProblem">Android 12 and above, “for security purposes” in this mode limits the opacity of elements, making them 20% transparent</string>
     <string name="VisibilityTimerText">Hiding time: %1$.1f s</string>
-    <string name="VisibilityTiimerSettingsTitle">Hiding time:</string>
+    <string name="VisibilityTiimerSettingsTitle">Default hiding time:</string>
     <string name="VisibilityTiimerSettingsTooltip">s</string>
     <string name="ToggleBlocksButtonTitle">Block toggle button</string>
     <string name="ToggleBlocksButtonDesc">Shows a movable overlay button in TikTok. Tap it to hide or show all blocks.</string>
@@ -130,4 +130,5 @@
     <string name="Settings_MENU_ExportError">Failed to export settings</string>
     <string name="Settings_MENU_ImportSuccess">Settings imported</string>
     <string name="Settings_MENU_ImportError">Failed to import settings: invalid file</string>
+    <string name="timerWarnMessage">This setting specifies the default hide time. When creating custom blocks, the default hide time is taken from this field. This setting will also specify the hide time if errors occurred while saving the settings</string>
 </resources>
