@@ -325,7 +325,7 @@ public class SetupFloatingWindows extends Service {
         }
         blockburnList.add(blockburn);
         blockburnRadiusesList.add(0L);
-        blockburnHideTimesList.add(BlockInfo.HIDE_TIME_UNSET);
+        blockburnHideTimesList.add(getDefaultHideTime());
         CloseBurnSettings();
         btnAdd.setText(
                 getString(R.string.ExtendedSetting_Create, blockburnList.size(), maxWindows)
@@ -462,6 +462,7 @@ public class SetupFloatingWindows extends Service {
         for (View view : blockburnList) {
             WindowManager.LayoutParams lp = (WindowManager.LayoutParams) view.getLayoutParams();
             int index = blockburnList.indexOf(view);
+            int hideTime = blockburnHideTimesList.get(index);
             blockList.add(
                     new BlockInfo(
                             lp.width,
@@ -470,7 +471,7 @@ public class SetupFloatingWindows extends Service {
                             lp.y,
                             view.getAlpha(),
                             blockburnRadiusesList.get(index),
-                            blockburnHideTimesList.get(index)
+                            hideTime > 0 ? hideTime : getDefaultHideTime()
                     )
             );
         }
@@ -561,7 +562,7 @@ public class SetupFloatingWindows extends Service {
             blockburnList.add(blockburn);
             blockburnRadiusesList.add(blockInfo.radius);
             blockburnHideTimesList.add(
-                    blockInfo.hideTime > 0 ? blockInfo.hideTime : BlockInfo.HIDE_TIME_UNSET
+                    blockInfo.hideTime > 0 ? blockInfo.hideTime : getDefaultHideTime()
             );
             blockburn.setAlpha(
                     blockInfo.alpha

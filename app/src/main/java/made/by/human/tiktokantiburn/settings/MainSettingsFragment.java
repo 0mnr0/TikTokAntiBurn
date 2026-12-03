@@ -83,25 +83,29 @@ public class MainSettingsFragment extends Fragment {
         MaterialSwitch ClickThroughToggle = view.findViewById(R.id.ClickThroughToggle);
         ConstraintLayout ClickThroughMode = view.findViewById(R.id.Main_3_1);
 
+        Runnable updateTouchOptionsVisibility = () -> {
+            boolean hideOnTouchEnabled = hideOnTouch.isChecked();
+            boolean clickThroughEnabled = ClickThroughToggle.isChecked();
+            boolean showHideTimer = hideOnTouchEnabled && !clickThroughEnabled;
+
+            HideOnClickOpt.setVisibility(clickThroughEnabled ? View.GONE : View.VISIBLE);
+            ClickThroughMode.setVisibility(showHideTimer ? View.GONE : View.VISIBLE);
+            DefaultVisibilityTimer.setVisibility(showHideTimer ? View.VISIBLE : View.GONE);
+        };
+
+        hideOnTouch.setChecked(Settings.Service.getBool(ctx, "HideOnTouch", false));
+        ClickThroughToggle.setChecked(Settings.Service.getBool(ctx, "touchThroughMode", true));
+        updateTouchOptionsVisibility.run();
+
         hideOnTouch.setOnCheckedChangeListener(((buttonView, isChecked) -> {
             Settings.Service.setBool(ctx, "HideOnTouch", isChecked);
-            if (isChecked && !ClickThroughToggle.isChecked()) {
-                ClickThroughMode.setVisibility(View.GONE);
-                DefaultVisibilityTimer.setVisibility(View.VISIBLE);
-            } else {
-                ClickThroughMode.setVisibility(View.VISIBLE);
-                DefaultVisibilityTimer.setVisibility(View.GONE);
-            }
+            updateTouchOptionsVisibility.run();
         }));
-        hideOnTouch.setChecked(Settings.Service.getBool(ctx, "HideOnTouch", false));
 
         ClickThroughToggle.setOnCheckedChangeListener(((buttonView, isChecked) -> {
             Settings.Service.setBool(ctx, "touchThroughMode", isChecked);
-            HideOnClickOpt.setVisibility(isChecked ? View.GONE : View.VISIBLE);
+            updateTouchOptionsVisibility.run();
         }));
-        ClickThroughToggle.setChecked(Settings.Service.getBool(ctx, "touchThroughMode", true));
-
-        DefaultVisibilityTimer.setVisibility(hideOnTouch.isChecked() && !ClickThroughToggle.isChecked() ? View.VISIBLE : View.GONE);
 
         Slider defaultVisibilityTimerSlider = view.findViewById(R.id.DefaultVisibilityTimerSlider);
         defaultVisibilityTimerSlider.setLabelFormatter(val -> {

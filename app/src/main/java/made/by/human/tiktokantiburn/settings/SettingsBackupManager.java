@@ -74,18 +74,31 @@ public final class SettingsBackupManager {
 
     public static String exportBlocksToJson(Context ctx) {
         String blockListJson = Settings.Service.getString(ctx, KEY_BLOCK_LIST, null);
-        return exportBlocks(blockListJson);
+        int defaultHideTime = Settings.Service.getInt(
+                ctx,
+                Settings.Service.KEY_DEFAULT_VISIBILITY_TIMER,
+                BlockInfo.DEFAULT_HIDE_TIME
+        );
+        if (defaultHideTime <= 0) {
+            defaultHideTime = BlockInfo.DEFAULT_HIDE_TIME;
+        }
+        return exportBlocks(blockListJson, defaultHideTime);
     }
 
-    static String exportBlocks(String blockListJson) {
+    static String exportBlocks(String blockListJson, int defaultHideTime) {
         JsonObject root = new JsonObject();
         root.addProperty(KEY_SAVE_TYPE, SAVE_TYPE_BLOCKS);
 
         JsonArray dataArray = new JsonArray();
         if (blockListJson != null && !blockListJson.trim().isEmpty()) {
-            JsonElement parsed = JsonParser.parseString(blockListJson);
-            if (parsed.isJsonArray()) {
-                dataArray = parsed.getAsJsonArray();
+            List<BlockInfo> blockList = GSON.fromJson(blockListJson, BLOCK_LIST_TYPE);
+            if (blockList != null) {
+                for (BlockInfo block : blockList) {
+                    if (block.hideTime <= 0) {
+                        block.hideTime = defaultHideTime > 0 ? defaultHideTime : BlockInfo.DEFAULT_HIDE_TIME;
+                    }
+                }
+                dataArray = GSON.toJsonTree(blockList, BLOCK_LIST_TYPE).getAsJsonArray();
             }
         }
         root.add(KEY_DATA, dataArray);
