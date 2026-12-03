@@ -113,4 +113,6 @@
     <string name="VisibilityTiimerSettingsTooltip">с</string>
     <string name="ToggleBlocksButtonTitle">Кнопка отключения блоков</string>
     <string name="ToggleBlocksButtonDesc">Показывает перемещаемую кнопку поверх TikTok. Нажмите на неё, чтобы скрыть или снова показать все блоки.</string>
+    <string name="ToggleBlocksSnapToEdgesTitle">Прилипать к краям экрана</string>
+    <string name="ToggleBlocksSnapToEdgesDesc">После перетаскивания кнопка с анимацией прилипает к ближайшему краю экрана.</string>
 </resources>

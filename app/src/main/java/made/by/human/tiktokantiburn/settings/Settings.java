@@ -29,6 +29,7 @@ public final class Settings {
         public static final String KEY_TOGGLE_BLOCKS_BUTTON = "ToggleBlocksButton";
         public static final String KEY_TOGGLE_BLOCKS_BUTTON_X = "ToggleBlocksButtonX";
         public static final String KEY_TOGGLE_BLOCKS_BUTTON_Y = "ToggleBlocksButtonY";
+        public static final String KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES = "ToggleBlocksButtonSnapToEdges";
 
         private Service() {}
 

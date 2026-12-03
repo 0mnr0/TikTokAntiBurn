@@ -83,6 +83,10 @@ public class DefaultSettings {
         if (!Settings.Service.contains(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON)) {
             Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON, false);
         }
+
+        if (!Settings.Service.contains(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES)) {
+            Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES, false);
+        }
     }
 
     private static void SetupModule(Context ctx){

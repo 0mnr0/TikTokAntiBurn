@@ -1,5 +1,6 @@
 package made.by.human.tiktokantiburn;
 
+import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Service;
 import android.content.Intent;
@@ -19,6 +20,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.WindowManager;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -40,6 +42,7 @@ public class FloatingWindowService extends Service {
     private final List<View> floatingViews = new ArrayList<>();
     private final Map<View, Float> blockAlphas = new HashMap<>();
     private ImageView toggleButtonView;
+    private ValueAnimator snapAnimator;
     private boolean blocksHidden = false;
     private boolean WindowsOpened = false;
     boolean useFullScreenAPI, touchThroughMode = true;
@@ -200,6 +203,11 @@ public class FloatingWindowService extends Service {
                 view.animate().alpha(0f).setDuration(AnimationLength).start();
             }
         }
+        if (snapAnimator != null) {
+            snapAnimator.cancel();
+            snapAnimator = null;
+        }
+
         if (toggleButtonView != null) {
             toggleButtonView.animate().alpha(0f).setDuration(AnimationLength).start();
         }
@@ -226,6 +234,11 @@ public class FloatingWindowService extends Service {
         floatingViews.clear();
         blockAlphas.clear();
         blocksHidden = false;
+
+        if (snapAnimator != null) {
+            snapAnimator.cancel();
+            snapAnimator = null;
+        }
 
         if (toggleButtonView != null) {
             if (toggleButtonView.getParent() != null && windowManager != null) {
@@ -303,10 +316,14 @@ public class FloatingWindowService extends Service {
         int defaultX = Math.max(0, screenSize.x - buttonSize - dpToPx(16));
         int defaultY = Math.max(0, screenSize.y / 3);
 
+        final boolean snapToEdges = GetBoolean(Settings.Service.KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES);
         int savedX = Settings.Service.getInt(this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_X, defaultX);
         int savedY = Settings.Service.getInt(this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_Y, defaultY);
         int startX = Math.max(0, Math.min(savedX, maxX));
         int startY = Math.max(0, Math.min(savedY, maxY));
+        if (snapToEdges) {
+            startX = getSnappedEdgeX(startX, buttonSize, screenSize.x, maxX);
+        }
 
         WindowManager.LayoutParams params = createOverlayParams(buttonSize, buttonSize, startX, startY, true);
 
@@ -335,6 +352,10 @@ public class FloatingWindowService extends Service {
             public boolean onTouch(View v, MotionEvent event) {
                 switch (event.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
+                        if (snapAnimator != null) {
+                            snapAnimator.cancel();
+                            snapAnimator = null;
+                        }
                         initialX = params.x;
                         initialY = params.y;
                         initialTouchX = event.getRawX();
@@ -359,8 +380,7 @@ public class FloatingWindowService extends Service {
 
                     case MotionEvent.ACTION_UP:
                         if (isDragging) {
-                            Settings.Service.setInt(FloatingWindowService.this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_X, params.x);
-                            Settings.Service.setInt(FloatingWindowService.this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_Y, params.y);
+                            finishDrag(params, buttonSize, screenSize.x, maxX, snapToEdges);
                         } else {
                             v.performClick();
                             toggleBlocksVisibility();
@@ -368,6 +388,9 @@ public class FloatingWindowService extends Service {
                         return true;
 
                     case MotionEvent.ACTION_CANCEL:
+                        if (isDragging) {
+                            finishDrag(params, buttonSize, screenSize.x, maxX, snapToEdges);
+                        }
                         return true;
                 }
                 return false;
@@ -376,6 +399,39 @@ public class FloatingWindowService extends Service {
 
         windowManager.addView(toggleButtonView, params);
         toggleButtonView.animate().alpha(0.85f).setDuration(AnimationLength).start();
+    }
+
+    private int getSnappedEdgeX(int currentX, int buttonSize, int screenWidth, int maxX) {
+        return (currentX + buttonSize / 2 < screenWidth / 2) ? 0 : maxX;
+    }
+
+    private void finishDrag(WindowManager.LayoutParams params, int buttonSize, int screenWidth, int maxX, boolean snapToEdges) {
+        int finalX = params.x;
+        if (snapToEdges) {
+            finalX = getSnappedEdgeX(params.x, buttonSize, screenWidth, maxX);
+            snapToggleButtonToEdge(params, finalX);
+        }
+        Settings.Service.setInt(this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_X, finalX);
+        Settings.Service.setInt(this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_Y, params.y);
+    }
+
+    private void snapToggleButtonToEdge(WindowManager.LayoutParams params, int targetX) {
+        if (snapAnimator != null) {
+            snapAnimator.cancel();
+        }
+        if (params.x == targetX) {
+            return;
+        }
+        snapAnimator = ValueAnimator.ofInt(params.x, targetX);
+        snapAnimator.setDuration(AnimationLength);
+        snapAnimator.setInterpolator(new DecelerateInterpolator());
+        snapAnimator.addUpdateListener(animation -> {
+            params.x = (int) animation.getAnimatedValue();
+            if (toggleButtonView != null && toggleButtonView.getParent() != null && windowManager != null) {
+                windowManager.updateViewLayout(toggleButtonView, params);
+            }
+        });
+        snapAnimator.start();
     }
 
     private void toggleBlocksVisibility() {

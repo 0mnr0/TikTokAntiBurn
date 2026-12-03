@@ -73,9 +73,20 @@ public class AdditionalSettingsFragment extends Fragment {
         }));
 
         MaterialSwitch ToggleBlocksButtonSwitch = view.findViewById(R.id.ToggleBlocksButtonSwitch);
-        ToggleBlocksButtonSwitch.setChecked(Settings.Service.getBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON, false));
+        ConstraintLayout toggleBlocksSnapContainer = view.findViewById(R.id.ToggleBlocksSnapContainer);
+        MaterialSwitch ToggleBlocksSnapSwitch = view.findViewById(R.id.ToggleBlocksSnapSwitch);
+
+        boolean toggleButtonEnabled = Settings.Service.getBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON, false);
+        ToggleBlocksButtonSwitch.setChecked(toggleButtonEnabled);
+        toggleBlocksSnapContainer.setVisibility(toggleButtonEnabled ? View.VISIBLE : View.GONE);
         ToggleBlocksButtonSwitch.setOnCheckedChangeListener(((buttonView, isChecked) -> {
             Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON, isChecked);
+            toggleBlocksSnapContainer.setVisibility(isChecked ? View.VISIBLE : View.GONE);
+        }));
+
+        ToggleBlocksSnapSwitch.setChecked(Settings.Service.getBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES, false));
+        ToggleBlocksSnapSwitch.setOnCheckedChangeListener(((buttonView, isChecked) -> {
+            Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES, isChecked);
         }));
 
 

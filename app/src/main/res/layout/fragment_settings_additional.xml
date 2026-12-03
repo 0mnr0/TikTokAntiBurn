@@ -140,6 +140,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginTop="4dp"
+            android:animateLayoutChanges="true"
             android:background="@drawable/fast_setting_bg"
             android:padding="12dp">
 
@@ -170,6 +171,48 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/ToggleBlocksButtonSwitch" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ToggleBlocksSnapContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/inline_setting"
+                android:padding="8dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ToggleBlocksButtonDesc">
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/ToggleBlocksSnapSwitch"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:checked="false"
+                    android:text="@string/ToggleBlocksSnapToEdgesTitle"
+                    android:textColor="@color/SeekBackgroundFilled"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:thumbTint="@color/SeekBackgroundFilled"
+                    app:trackDecorationTint="@color/SeekBackgroundFilled"
+                    app:trackTint="@color/MID" />
+
+                <TextView
+                    android:id="@+id/ToggleBlocksSnapDesc"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.75"
+                    android:text="@string/ToggleBlocksSnapToEdgesDesc"
+                    android:textColor="@color/SeekBackgroundFilled"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/ToggleBlocksSnapSwitch" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
