@@ -35,6 +35,10 @@ public final class Settings {
 
         private Service() {}
 
+        public static SharedPreferences getPrefs(Context context) {
+            return prefs(context);
+        }
+
         private static SharedPreferences prefs(Context context) {
             return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         }
@@ -110,6 +114,10 @@ public final class Settings {
         private Module() {
         }
 
+        public static SharedPreferences getPrefs(Context context) {
+            return prefs(context);
+        }
+
         private static SharedPreferences prefs(Context context) {
             return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         }
@@ -182,6 +190,10 @@ public final class Settings {
         private static final String PREF_NAME = "InAppSettings";
 
         private Iternal() {}
+
+        public static SharedPreferences getPrefs(Context context) {
+            return prefs(context);
+        }
 
         private static SharedPreferences prefs(Context context) {
             return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);

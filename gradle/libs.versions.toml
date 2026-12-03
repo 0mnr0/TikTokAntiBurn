@@ -16,6 +16,7 @@ googleGmsGoogleServices = "4.5.0"
 googleFirebaseCrashlytics = "3.0.7"
 firebasePerf = "22.0.5"
 googleFirebaseFirebasePerf = "2.0.2"
+mediarouter = "1.3.1"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -31,6 +32,7 @@ rendering = { group = "com.google.ar.sceneform", name = "rendering", version.ref
 activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics", version.ref = "firebaseCrashlytics" }
 firebase-perf = { group = "com.google.firebase", name = "firebase-perf", version.ref = "firebasePerf" }
+mediarouter = { group = "androidx.mediarouter", name = "mediarouter", version.ref = "mediarouter" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

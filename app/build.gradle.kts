@@ -69,6 +69,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.activity)
     implementation(libs.constraintlayout)
+    implementation(libs.mediarouter)
     implementation(libs.ui.android)
     implementation (libs.material.v190)
     testImplementation(libs.junit)

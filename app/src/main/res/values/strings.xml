@@ -123,4 +123,11 @@
     <string name="ToggleBlocksHideDurationTitle">Hide duration</string>
     <string name="ToggleBlocksHideDurationTitle_Format">%1$s: %2$d s</string>
     <string name="ToggleBlocksHideDurationDesc">Select how many seconds the blocks stay hidden</string>
+    <string name="Settings_MENU_IMPORT">Import settings</string>
+    <string name="Settings_MENU_B_EXPORT">Export custom blocks data</string>
+    <string name="Settings_MENU_EXPORT">Export all settings</string>
+    <string name="Settings_MENU_ExportSuccess">Settings exported</string>
+    <string name="Settings_MENU_ExportError">Failed to export settings</string>
+    <string name="Settings_MENU_ImportSuccess">Settings imported</string>
+    <string name="Settings_MENU_ImportError">Failed to import settings: invalid file</string>
 </resources>

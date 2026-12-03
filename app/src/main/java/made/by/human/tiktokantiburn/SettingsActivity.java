@@ -1,11 +1,14 @@
 package made.by.human.tiktokantiburn;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -24,12 +27,26 @@ import com.google.android.material.tabs.TabLayoutMediator;
 import made.by.human.tiktokantiburn.settings.DefaultSettings;
 import made.by.human.tiktokantiburn.settings.PageAdapter;
 import made.by.human.tiktokantiburn.settings.Settings;
+import made.by.human.tiktokantiburn.settings.SettingsBackupManager;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 public class SettingsActivity extends AppCompatActivity {
 
     private TabLayout tabLayout;
     private ViewPager2 viewPager;
     private PageAdapter adapter;
+    private String pendingExportJson;
+
+    private final ActivityResultLauncher<String> exportDocumentLauncher =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"), this::onExportUriSelected);
+
+    private final ActivityResultLauncher<String[]> importDocumentLauncher =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onImportUriSelected);
 
 
 
@@ -103,7 +120,19 @@ public class SettingsActivity extends AppCompatActivity {
         popup.getMenuInflater().inflate(R.menu.settings_dropdown, popup.getMenu());
 
         popup.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.settings_reset) {
+            int id = item.getItemId();
+            if (id == R.id.settings_import) {
+                importDocumentLauncher.launch(new String[]{"application/json", "text/plain", "*/*"});
+                return true;
+            } else if (id == R.id.settings_export_blocks) {
+                pendingExportJson = SettingsBackupManager.exportBlocksToJson(this);
+                exportDocumentLauncher.launch("TikTokAntiBurn_blocks.json");
+                return true;
+            } else if (id == R.id.settings_export_all) {
+                pendingExportJson = SettingsBackupManager.exportAllToJson(this);
+                exportDocumentLauncher.launch("TikTokAntiBurn_settings.json");
+                return true;
+            } else if (id == R.id.settings_reset) {
                 askForSettingsReset();
                 return true;
             }
@@ -148,6 +177,57 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
+
+    private void onExportUriSelected(Uri uri) {
+        String jsonToWrite = pendingExportJson;
+        pendingExportJson = null;
+        if (uri == null || jsonToWrite == null) {
+            return;
+        }
+
+        try (OutputStream os = getContentResolver().openOutputStream(uri)) {
+            if (os == null) {
+                throw new IOException("Unable to open output stream");
+            }
+            os.write(jsonToWrite.getBytes(StandardCharsets.UTF_8));
+            Toast.makeText(this, R.string.Settings_MENU_ExportSuccess, Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.Settings_MENU_ExportError, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void onImportUriSelected(Uri uri) {
+        if (uri == null) {
+            return;
+        }
+
+        try (InputStream is = getContentResolver().openInputStream(uri)) {
+            if (is == null) {
+                throw new IOException("Unable to open input stream");
+            }
+            String json = readUtf8(is);
+            String saveType = SettingsBackupManager.importFromJson(this, json);
+            Toast.makeText(this, R.string.Settings_MENU_ImportSuccess, Toast.LENGTH_SHORT).show();
+
+            if (SettingsBackupManager.SAVE_TYPE_ALL.equals(saveType)) {
+                Intent intent = getIntent();
+                finish();
+                startActivity(intent);
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.Settings_MENU_ImportError, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private static String readUtf8(InputStream is) throws IOException {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        byte[] chunk = new byte[4096];
+        int read;
+        while ((read = is.read(chunk)) != -1) {
+            buffer.write(chunk, 0, read);
+        }
+        return new String(buffer.toByteArray(), StandardCharsets.UTF_8);
+    }
 
     private <T extends Fragment> T getFragment(int index, Class<T> clazz) {
         return clazz.cast(getSupportFragmentManager()

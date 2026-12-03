@@ -120,4 +120,11 @@
     <string name="ToggleBlocksHideDurationTitle">Время скрытия</string>
     <string name="ToggleBlocksHideDurationTitle_Format">%1$s: %2$d сек.</string>
     <string name="ToggleBlocksHideDurationDesc">Укажите, на сколько секунд скрывать блоки</string>
+    <string name="Settings_MENU_IMPORT">Импортировать настройки</string>
+    <string name="Settings_MENU_B_EXPORT">Экспортировать настройки блоков</string>
+    <string name="Settings_MENU_EXPORT">Экспортировать все настройки</string>
+    <string name="Settings_MENU_ExportSuccess">Настройки экспортированы</string>
+    <string name="Settings_MENU_ExportError">Не удалось экспортировать настройки</string>
+    <string name="Settings_MENU_ImportSuccess">Настройки импортированы</string>
+    <string name="Settings_MENU_ImportError">Не удалось импортировать настройки: неверный файл</string>
 </resources>
