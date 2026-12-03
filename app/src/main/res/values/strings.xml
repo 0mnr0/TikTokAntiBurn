@@ -117,5 +117,10 @@
     <string name="ToggleBlocksButtonTitle">Block toggle button</string>
     <string name="ToggleBlocksButtonDesc">Shows a movable overlay button in TikTok. Tap it to hide or show all blocks.</string>
     <string name="ToggleBlocksSnapToEdgesTitle">Snap to screen edges</string>
-    <string name="ToggleBlocksSnapToEdgesDesc">Automatically snaps the button to the nearest screen edge with an animation after dragging.</string>
+    <string name="ToggleBlocksSnapToEdgesDesc">Automatically snaps the button to the nearest screen edge with an animation after dragging</string>
+    <string name="ToggleBlocksAutoShowTitle">Auto-show blocks</string>
+    <string name="ToggleBlocksAutoShowDesc">Automatically show hidden blocks again after the selected time</string>
+    <string name="ToggleBlocksHideDurationTitle">Hide duration</string>
+    <string name="ToggleBlocksHideDurationTitle_Format">%1$s: %2$d s</string>
+    <string name="ToggleBlocksHideDurationDesc">Select how many seconds the blocks stay hidden</string>
 </resources>

@@ -87,6 +87,14 @@ public class DefaultSettings {
         if (!Settings.Service.contains(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES)) {
             Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES, false);
         }
+
+        if (!Settings.Service.contains(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_AUTO_SHOW)) {
+            Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_AUTO_SHOW, false);
+        }
+
+        if (!Settings.Service.contains(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_HIDE_DURATION)) {
+            Settings.Service.setInt(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_HIDE_DURATION, 60);
+        }
     }
 
     private static void SetupModule(Context ctx){

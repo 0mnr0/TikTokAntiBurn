@@ -75,19 +75,55 @@ public class AdditionalSettingsFragment extends Fragment {
         MaterialSwitch ToggleBlocksButtonSwitch = view.findViewById(R.id.ToggleBlocksButtonSwitch);
         ConstraintLayout toggleBlocksSnapContainer = view.findViewById(R.id.ToggleBlocksSnapContainer);
         MaterialSwitch ToggleBlocksSnapSwitch = view.findViewById(R.id.ToggleBlocksSnapSwitch);
+        ConstraintLayout toggleBlocksAutoShowContainer = view.findViewById(R.id.ToggleBlocksAutoShowContainer);
+        MaterialSwitch ToggleBlocksAutoShowSwitch = view.findViewById(R.id.ToggleBlocksAutoShowSwitch);
+        ConstraintLayout toggleBlocksHideDurationContainer = view.findViewById(R.id.ToggleBlocksHideDurationContainer);
+        TextView toggleBlocksHideDurationTitle = view.findViewById(R.id.ToggleBlocksHideDurationTitle);
+        Slider toggleBlocksHideDurationSlider = view.findViewById(R.id.ToggleBlocksHideDurationSlider);
 
         boolean toggleButtonEnabled = Settings.Service.getBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON, false);
         ToggleBlocksButtonSwitch.setChecked(toggleButtonEnabled);
         toggleBlocksSnapContainer.setVisibility(toggleButtonEnabled ? View.VISIBLE : View.GONE);
+        toggleBlocksAutoShowContainer.setVisibility(toggleButtonEnabled ? View.VISIBLE : View.GONE);
         ToggleBlocksButtonSwitch.setOnCheckedChangeListener(((buttonView, isChecked) -> {
             Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON, isChecked);
             toggleBlocksSnapContainer.setVisibility(isChecked ? View.VISIBLE : View.GONE);
+            toggleBlocksAutoShowContainer.setVisibility(isChecked ? View.VISIBLE : View.GONE);
         }));
 
         ToggleBlocksSnapSwitch.setChecked(Settings.Service.getBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES, false));
         ToggleBlocksSnapSwitch.setOnCheckedChangeListener(((buttonView, isChecked) -> {
             Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_SNAP_TO_EDGES, isChecked);
         }));
+
+        boolean autoShowEnabled = Settings.Service.getBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_AUTO_SHOW, false);
+        ToggleBlocksAutoShowSwitch.setChecked(autoShowEnabled);
+        toggleBlocksHideDurationContainer.setVisibility(autoShowEnabled ? View.VISIBLE : View.GONE);
+
+        int savedHideDuration = Settings.Service.getInt(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_HIDE_DURATION, 60);
+        int clampedDuration = Math.max(30, Math.min(300, savedHideDuration));
+        int snappedDuration = 30 + Math.round((clampedDuration - 30) / 15f) * 15;
+        toggleBlocksHideDurationSlider.setValue(snappedDuration);
+        toggleBlocksHideDurationTitle.setText(getString(
+                R.string.ToggleBlocksHideDurationTitle_Format,
+                getString(R.string.ToggleBlocksHideDurationTitle),
+                snappedDuration
+        ));
+
+        ToggleBlocksAutoShowSwitch.setOnCheckedChangeListener(((buttonView, isChecked) -> {
+            Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_AUTO_SHOW, isChecked);
+            toggleBlocksHideDurationContainer.setVisibility(isChecked ? View.VISIBLE : View.GONE);
+        }));
+
+        toggleBlocksHideDurationSlider.addOnChangeListener((slider, value, fromUser) -> {
+            int durationSec = Math.round(value);
+            Settings.Service.setInt(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_HIDE_DURATION, durationSec);
+            toggleBlocksHideDurationTitle.setText(getString(
+                    R.string.ToggleBlocksHideDurationTitle_Format,
+                    getString(R.string.ToggleBlocksHideDurationTitle),
+                    durationSec
+            ));
+        });
 
 
         MaterialSwitch LockPhoneIfAfk = view.findViewById(R.id.LockPhoneIfAfk);

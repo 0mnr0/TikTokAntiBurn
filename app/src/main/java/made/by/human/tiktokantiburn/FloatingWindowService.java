@@ -48,6 +48,11 @@ public class FloatingWindowService extends Service {
     boolean useFullScreenAPI, touchThroughMode = true;
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final Runnable autoShowBlocksRunnable = () -> {
+        if (blocksHidden) {
+            toggleBlocksVisibility();
+        }
+    };
 
     private WindowManager getTargetWindowManager() {
         MainAccessibilityService MAS = MainAccessibilityService.getInstance();
@@ -234,6 +239,7 @@ public class FloatingWindowService extends Service {
         floatingViews.clear();
         blockAlphas.clear();
         blocksHidden = false;
+        mainHandler.removeCallbacks(autoShowBlocksRunnable);
 
         if (snapAnimator != null) {
             snapAnimator.cancel();
@@ -435,7 +441,16 @@ public class FloatingWindowService extends Service {
     }
 
     private void toggleBlocksVisibility() {
+        mainHandler.removeCallbacks(autoShowBlocksRunnable);
         blocksHidden = !blocksHidden;
+
+        if (blocksHidden && GetBoolean(Settings.Service.KEY_TOGGLE_BLOCKS_AUTO_SHOW)) {
+            int hideDurationSec = Settings.Service.getInt(this, Settings.Service.KEY_TOGGLE_BLOCKS_HIDE_DURATION, 60);
+            if (hideDurationSec < 30) {
+                hideDurationSec = 30;
+            }
+            mainHandler.postDelayed(autoShowBlocksRunnable, hideDurationSec * 1000L);
+        }
 
         if (toggleButtonView != null) {
             toggleButtonView.setImageResource(blocksHidden ? R.drawable.ic_blocks_hidden : R.drawable.ic_blocks_visible);

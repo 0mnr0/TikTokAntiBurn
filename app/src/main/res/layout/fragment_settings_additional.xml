@@ -214,6 +214,104 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ToggleBlocksAutoShowContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:animateLayoutChanges="true"
+                android:background="@drawable/inline_setting"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ToggleBlocksSnapContainer">
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/ToggleBlocksAutoShowSwitch"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:checked="false"
+                    android:text="@string/ToggleBlocksAutoShowTitle"
+                    android:textColor="@color/SeekBackgroundFilled"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:thumbTint="@color/SeekBackgroundFilled"
+                    app:trackDecorationTint="@color/SeekBackgroundFilled"
+                    app:trackTint="@color/MID" />
+
+                <TextView
+                    android:id="@+id/ToggleBlocksAutoShowDesc"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.75"
+                    android:text="@string/ToggleBlocksAutoShowDesc"
+                    android:textColor="@color/SeekBackgroundFilled"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/ToggleBlocksAutoShowSwitch" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/ToggleBlocksHideDurationContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/ToggleBlocksAutoShowDesc">
+
+                    <View
+                        android:id="@+id/divider14"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="?android:attr/listDivider"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/ToggleBlocksHideDurationTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/ToggleBlocksHideDurationTitle"
+                        android:textColor="@color/SeekBackgroundFilled"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/divider14" />
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/ToggleBlocksHideDurationSlider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="-8dp"
+                        android:layout_marginEnd="-8dp"
+                        android:contentDescription="@string/ToggleBlocksHideDurationTitle"
+                        android:stepSize="15"
+                        android:value="60"
+                        android:valueFrom="30"
+                        android:valueTo="300"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/ToggleBlocksHideDurationTitle" />
+
+                    <TextView
+                        android:id="@+id/ToggleBlocksHideDurationDesc"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:alpha="0.75"
+                        android:text="@string/ToggleBlocksHideDurationDesc"
+                        android:textColor="@color/SeekBackgroundFilled"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/ToggleBlocksHideDurationSlider" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <View
