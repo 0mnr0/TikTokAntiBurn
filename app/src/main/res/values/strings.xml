@@ -114,4 +114,6 @@
     <string name="VisibilityTimerText">Hiding time: %1$.1f s</string>
     <string name="VisibilityTiimerSettingsTitle">Hiding time:</string>
     <string name="VisibilityTiimerSettingsTooltip">s</string>
+    <string name="ToggleBlocksButtonTitle">Block toggle button</string>
+    <string name="ToggleBlocksButtonDesc">Shows a movable overlay button in TikTok. Tap it to hide or show all blocks.</string>
 </resources>

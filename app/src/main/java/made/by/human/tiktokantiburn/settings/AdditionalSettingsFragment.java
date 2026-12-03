@@ -72,6 +72,12 @@ public class AdditionalSettingsFragment extends Fragment {
             Settings.Service.setBool(ctx, "FullScreenAPISwitch", isChecked);
         }));
 
+        MaterialSwitch ToggleBlocksButtonSwitch = view.findViewById(R.id.ToggleBlocksButtonSwitch);
+        ToggleBlocksButtonSwitch.setChecked(Settings.Service.getBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON, false));
+        ToggleBlocksButtonSwitch.setOnCheckedChangeListener(((buttonView, isChecked) -> {
+            Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON, isChecked);
+        }));
+
 
         MaterialSwitch LockPhoneIfAfk = view.findViewById(R.id.LockPhoneIfAfk);
         LockPhoneIfAfk.setChecked(Settings.Service.getBool(ctx, "LockAfterAFKTime", false));

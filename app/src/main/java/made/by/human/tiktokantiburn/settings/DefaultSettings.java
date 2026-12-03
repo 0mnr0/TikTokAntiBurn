@@ -79,6 +79,10 @@ public class DefaultSettings {
         if (!Settings.Service.contains(ctx, "GoogleHelpers")) {
             Settings.Service.setBool(ctx, "GoogleHelpers", true);
         }
+
+        if (!Settings.Service.contains(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON)) {
+            Settings.Service.setBool(ctx, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON, false);
+        }
     }
 
     private static void SetupModule(Context ctx){

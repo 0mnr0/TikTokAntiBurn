@@ -15,8 +15,11 @@ import android.util.Log;
 import android.view.Display;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.WindowManager;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import com.google.gson.Gson;
@@ -24,7 +27,9 @@ import com.google.gson.reflect.TypeToken;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import made.by.human.tiktokantiburn.settings.Settings;
 
@@ -33,6 +38,9 @@ public class FloatingWindowService extends Service {
     private WindowManager windowManager;
     private LayoutInflater inflater;
     private final List<View> floatingViews = new ArrayList<>();
+    private final Map<View, Float> blockAlphas = new HashMap<>();
+    private ImageView toggleButtonView;
+    private boolean blocksHidden = false;
     private boolean WindowsOpened = false;
     boolean useFullScreenAPI, touchThroughMode = true;
 
@@ -56,10 +64,11 @@ public class FloatingWindowService extends Service {
 
 
 
-    @SuppressLint("InflateParams")
-    public void CreateElement(int x, int y, int width, int height, long radius, float alpha, boolean canBeHidden, int hideTime) {
-        View floatingView = inflater.inflate(R.layout.blockburn_quad, null);
+    private int dpToPx(int dp) {
+        return Math.round(dp * getResources().getDisplayMetrics().density);
+    }
 
+    private WindowManager.LayoutParams createOverlayParams(int width, int height, int x, int y, boolean touchable) {
         int displayMode = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
                 | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH
                 | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
@@ -70,15 +79,13 @@ public class FloatingWindowService extends Service {
             displayMode |= WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR;
         }
 
-        if (touchThroughMode) {
+        if (!touchable) {
             displayMode |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-            floatingView.setClickable(false);
-            floatingView.setFocusable(false);
         }
 
         WindowManager.LayoutParams params = new WindowManager.LayoutParams(
-                WindowManager.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.WRAP_CONTENT,
+                width,
+                height,
                 getWindowType(),
                 displayMode,
                 PixelFormat.TRANSLUCENT
@@ -87,12 +94,22 @@ public class FloatingWindowService extends Service {
             params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
         }
 
-
         params.gravity = Gravity.TOP | Gravity.START;
         params.x = x;
         params.y = y;
-        params.width = width;
-        params.height = height;
+        return params;
+    }
+
+    @SuppressLint("InflateParams")
+    public void CreateElement(int x, int y, int width, int height, long radius, float alpha, boolean canBeHidden, int hideTime) {
+        View floatingView = inflater.inflate(R.layout.blockburn_quad, null);
+
+        if (touchThroughMode) {
+            floatingView.setClickable(false);
+            floatingView.setFocusable(false);
+        }
+
+        WindowManager.LayoutParams params = createOverlayParams(width, height, x, y, !touchThroughMode);
 
         GradientDrawable drawable = new GradientDrawable();
         drawable.setShape(GradientDrawable.RECTANGLE);
@@ -105,6 +122,7 @@ public class FloatingWindowService extends Service {
         floatingView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         windowManager.addView(floatingView, params);
         floatingViews.add(floatingView);
+        blockAlphas.put(floatingView, alpha);
         floatingView.animate().alpha(alpha).setDuration(AnimationLength).start();
 
         if (canBeHidden && !touchThroughMode) {
@@ -115,7 +133,7 @@ public class FloatingWindowService extends Service {
                 AnimationLength);
 
                 mainHandler.postDelayed(() -> {
-                    if (floatingView != null && floatingView.getParent() != null) {
+                    if (floatingView != null && floatingView.getParent() != null && !blocksHidden) {
                         floatingView.setVisibility(View.VISIBLE);
                         floatingView.animate().alpha(alpha).setDuration(AnimationLength).start();
                     }
@@ -171,7 +189,7 @@ public class FloatingWindowService extends Service {
 
 
     private void animateAndStopSelf() {
-        if (floatingViews.isEmpty()) {
+        if (floatingViews.isEmpty() && toggleButtonView == null) {
             WindowsOpened = false;
             stopSelf();
             return;
@@ -181,6 +199,9 @@ public class FloatingWindowService extends Service {
             if (view != null) {
                 view.animate().alpha(0f).setDuration(AnimationLength).start();
             }
+        }
+        if (toggleButtonView != null) {
+            toggleButtonView.animate().alpha(0f).setDuration(AnimationLength).start();
         }
 
         mainHandler.postDelayed(() -> {
@@ -203,6 +224,19 @@ public class FloatingWindowService extends Service {
             }
         }
         floatingViews.clear();
+        blockAlphas.clear();
+        blocksHidden = false;
+
+        if (toggleButtonView != null) {
+            if (toggleButtonView.getParent() != null && windowManager != null) {
+                try {
+                    windowManager.removeView(toggleButtonView);
+                } catch (Exception e) {
+                    Log.e("FloatingWindowService", "Ошибка при удалении ToggleButton: ", e);
+                }
+            }
+            toggleButtonView = null;
+        }
     }
 
     @Override
@@ -247,8 +281,132 @@ public class FloatingWindowService extends Service {
             CreateElement((size.x / 2) - (elementWidth / 2), size.y - savedValue, elementWidth, savedValue, 25, 1f, canBeHidden, getDefaultHideTime());
         }
         LoadCustomBurns(canBeHidden);
+        createToggleButton();
 
         return START_NOT_STICKY;
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private void createToggleButton() {
+        if (!GetBoolean(Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON) || toggleButtonView != null) {
+            return;
+        }
+
+        Display display = windowManager.getDefaultDisplay();
+        Point screenSize = new Point();
+        display.getSize(screenSize);
+
+        final int buttonSize = dpToPx(44);
+        final int maxX = Math.max(0, screenSize.x - buttonSize);
+        final int maxY = Math.max(0, screenSize.y - buttonSize);
+
+        int defaultX = Math.max(0, screenSize.x - buttonSize - dpToPx(16));
+        int defaultY = Math.max(0, screenSize.y / 3);
+
+        int savedX = Settings.Service.getInt(this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_X, defaultX);
+        int savedY = Settings.Service.getInt(this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_Y, defaultY);
+        int startX = Math.max(0, Math.min(savedX, maxX));
+        int startY = Math.max(0, Math.min(savedY, maxY));
+
+        WindowManager.LayoutParams params = createOverlayParams(buttonSize, buttonSize, startX, startY, true);
+
+        toggleButtonView = new ImageView(this);
+        GradientDrawable background = new GradientDrawable();
+        background.setShape(GradientDrawable.OVAL);
+        background.setColor(Color.parseColor("#B3191B23"));
+        toggleButtonView.setBackground(background);
+
+        int padding = dpToPx(10);
+        toggleButtonView.setPadding(padding, padding, padding, padding);
+        toggleButtonView.setImageResource(R.drawable.ic_blocks_visible);
+        toggleButtonView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        toggleButtonView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        toggleButtonView.setAlpha(0f);
+
+        final int touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
+        toggleButtonView.setOnTouchListener(new View.OnTouchListener() {
+            private int initialX;
+            private int initialY;
+            private float initialTouchX;
+            private float initialTouchY;
+            private boolean isDragging;
+
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        initialX = params.x;
+                        initialY = params.y;
+                        initialTouchX = event.getRawX();
+                        initialTouchY = event.getRawY();
+                        isDragging = false;
+                        return true;
+
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = event.getRawX() - initialTouchX;
+                        float dy = event.getRawY() - initialTouchY;
+                        if (!isDragging && (dx * dx + dy * dy > touchSlop * touchSlop)) {
+                            isDragging = true;
+                        }
+                        if (isDragging) {
+                            params.x = Math.max(0, Math.min(initialX + (int) dx, maxX));
+                            params.y = Math.max(0, Math.min(initialY + (int) dy, maxY));
+                            if (toggleButtonView != null && toggleButtonView.getParent() != null && windowManager != null) {
+                                windowManager.updateViewLayout(toggleButtonView, params);
+                            }
+                        }
+                        return true;
+
+                    case MotionEvent.ACTION_UP:
+                        if (isDragging) {
+                            Settings.Service.setInt(FloatingWindowService.this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_X, params.x);
+                            Settings.Service.setInt(FloatingWindowService.this, Settings.Service.KEY_TOGGLE_BLOCKS_BUTTON_Y, params.y);
+                        } else {
+                            v.performClick();
+                            toggleBlocksVisibility();
+                        }
+                        return true;
+
+                    case MotionEvent.ACTION_CANCEL:
+                        return true;
+                }
+                return false;
+            }
+        });
+
+        windowManager.addView(toggleButtonView, params);
+        toggleButtonView.animate().alpha(0.85f).setDuration(AnimationLength).start();
+    }
+
+    private void toggleBlocksVisibility() {
+        blocksHidden = !blocksHidden;
+
+        if (toggleButtonView != null) {
+            toggleButtonView.setImageResource(blocksHidden ? R.drawable.ic_blocks_hidden : R.drawable.ic_blocks_visible);
+            toggleButtonView.animate().alpha(blocksHidden ? 0.55f : 0.85f).setDuration(AnimationLength).start();
+        }
+
+        for (View view : floatingViews) {
+            if (view == null || view.getParent() == null) {
+                continue;
+            }
+            view.animate().cancel();
+            if (blocksHidden) {
+                view.animate()
+                        .alpha(0f)
+                        .setDuration(AnimationLength)
+                        .withEndAction(() -> view.setVisibility(View.GONE))
+                        .start();
+            } else {
+                Float savedAlpha = blockAlphas.get(view);
+                float targetAlpha = savedAlpha != null ? savedAlpha : 1f;
+                view.setVisibility(View.VISIBLE);
+                view.animate()
+                        .alpha(targetAlpha)
+                        .setDuration(AnimationLength)
+                        .start();
+            }
+        }
     }
 
 

@@ -26,6 +26,9 @@ public final class Settings {
         private static final String PREF_NAME = "ServiceSettings";
 
         public static final String KEY_DEFAULT_VISIBILITY_TIMER = "DefaultVisibilityTimer";
+        public static final String KEY_TOGGLE_BLOCKS_BUTTON = "ToggleBlocksButton";
+        public static final String KEY_TOGGLE_BLOCKS_BUTTON_X = "ToggleBlocksButtonX";
+        public static final String KEY_TOGGLE_BLOCKS_BUTTON_Y = "ToggleBlocksButtonY";
 
         private Service() {}
 

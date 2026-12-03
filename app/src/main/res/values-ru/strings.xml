@@ -111,4 +111,6 @@
     <string name="VisibilityTimerText">Время скрытия: %1$.1f с</string>
     <string name="VisibilityTiimerSettingsTitle">Время скрытия:</string>
     <string name="VisibilityTiimerSettingsTooltip">с</string>
+    <string name="ToggleBlocksButtonTitle">Кнопка отключения блоков</string>
+    <string name="ToggleBlocksButtonDesc">Показывает перемещаемую кнопку поверх TikTok. Нажмите на неё, чтобы скрыть или снова показать все блоки.</string>
 </resources>
