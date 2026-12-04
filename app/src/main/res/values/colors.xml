@@ -2,19 +2,20 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="pleasestar">#44464f</color>
-    <color name="Settings">#44464f</color>
-    <color name="DarkABit">#44464f</color>
-    <color name="MonetViewDarkBG">#191b23</color>
-    <color name="ButtonForeground">#191b23</color>
-    <color name="SwitchBackground">#ABACB4</color>
-    <color name="ButtonBackground">#c5c6d0</color>
-    <color name="InlineSetting">#44464f</color>
-    <color name="SheetForeground">#D1D2DD</color>
-    <color name="SeekBackground">#a9abb4</color>
-    <color name="SeekBackgroundFilled">#e1e2ec</color>
-    <color name="SeekBG">#8f9099</color>
-    <color name="SeekFG">#191b23</color>
-    <color name="MID">#757780</color>
-    <color name="SettingsCardBackground">#727CA9</color>
+    <color name="pleasestar">#DDE1F9</color>
+    <color name="Settings">#C5C6D0</color>
+    <color name="DarkABit">#E1E2EC</color>
+    <color name="MonetViewDarkBG">#F2F3F9</color>
+    <color name="ButtonForeground">#1B1B1F</color>
+    <color name="SwitchBackground">#455A89</color>
+    <color name="ButtonBackground">#D8E2FF</color>
+    <color name="InlineSetting">#E1E2EC</color>
+    <color name="SheetForeground">#2F3036</color>
+    <color name="SeekBackground">#5C5E67</color>
+    <color name="SeekBackgroundFilled">#1B1B1F</color>
+    <color name="SeekBG">#44464F</color>
+    <color name="SeekFG">#FAF8FF</color>
+    <color name="MID">#5C5E67</color>
+    <color name="SettingsCardBackground">#EEF0F7</color>
+    <color name="WarningText">#9A4D00</color>
 </resources>

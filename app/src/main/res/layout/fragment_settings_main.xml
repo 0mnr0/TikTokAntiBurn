@@ -26,7 +26,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/packetnamedescription"
-                android:textColor="@color/ButtonBackground"
+                android:textColor="@color/SeekBackgroundFilled"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
@@ -44,9 +44,9 @@
                 app:boxCornerRadiusTopStart="8dp"
                 app:boxStrokeColor="@color/SeekBackground"
                 app:boxStrokeWidth="0dp"
-                app:cursorColor="@color/ButtonBackground"
+                app:cursorColor="@color/SeekBackgroundFilled"
                 app:helperTextEnabled="false"
-                app:hintTextColor="@color/ButtonBackground"
+                app:hintTextColor="@color/SeekBackgroundFilled"
                 app:layout_constraintTop_toBottomOf="@+id/MainText_1"
                 tools:layout_editor_absoluteX="12dp">
 
@@ -58,7 +58,7 @@
                     android:imeOptions="actionDone|actionNext"
                     android:inputType="text"
                     android:maxLines="1"
-                    android:textColor="@color/ButtonBackground"
+                    android:textColor="@color/SeekBackgroundFilled"
                     tools:ignore="HardcodedText" />
 
             </com.google.android.material.textfield.TextInputLayout>
@@ -83,10 +83,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/textView12"
@@ -129,10 +126,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -154,10 +148,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/AlphaValueProblem"
@@ -167,7 +158,7 @@
                 android:background="@drawable/inline_setting"
                 android:padding="10dp"
                 android:text="@string/AlphaValueProblem"
-                android:textColor="#FFC47E"
+                android:textColor="@color/WarningText"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/ClickThroughToggle" />
 
@@ -247,10 +238,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/textView20"

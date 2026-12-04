@@ -20,6 +20,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/arrow_back"
+            app:navigationIconTint="?attr/colorOnSurface"
             app:title="@string/fastSettings" />
 
     </com.google.android.material.appbar.AppBarLayout>

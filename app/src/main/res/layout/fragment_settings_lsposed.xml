@@ -25,16 +25,16 @@
             android:paddingStart="0dp"
             android:paddingEnd="15dp"
             android:text="@string/Settings_LSP_isModuleEnabled"
-            android:textColor="@color/ButtonForeground"
+            android:textColor="@color/SeekFG"
             android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:switchPadding="-38dp"
-            app:thumbTint="@color/SeekBackgroundFilled"
-            app:trackDecorationTint="@color/DarkABit"
-            app:trackTint="@color/DarkABit" />
+            app:thumbTint="@color/SeekFG"
+            app:trackDecorationTint="@color/SeekFG"
+            app:trackTint="@color/MID" />
 
         <View
             android:id="@+id/divider6"
@@ -162,10 +162,7 @@
                         android:textStyle="bold"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/HidePlusButton"
-                        app:thumbTint="@color/SeekBackgroundFilled"
-                        app:trackDecorationTint="@color/SeekBackgroundFilled"
-                        app:trackTint="@color/MID" />
+                        app:layout_constraintTop_toBottomOf="@+id/HidePlusButton" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/HidePlusButton"
@@ -178,10 +175,7 @@
                         android:textStyle="bold"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:thumbTint="@color/SeekBackgroundFilled"
-                        app:trackDecorationTint="@color/SeekBackgroundFilled"
-                        app:trackTint="@color/MID" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <LinearLayout
                         android:id="@+id/linearLayout4"
@@ -240,10 +234,7 @@
                         android:textStyle="italic"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/divider8"
-                        app:thumbTint="@color/SeekBackgroundFilled"
-                        app:trackDecorationTint="@color/SeekBackgroundFilled"
-                        app:trackTint="@color/MID" />
+                        app:layout_constraintTop_toBottomOf="@+id/divider8" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -398,10 +389,7 @@
                         android:textStyle="bold"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:thumbTint="@color/SeekBackgroundFilled"
-                        app:trackDecorationTint="@color/SeekBackgroundFilled"
-                        app:trackTint="@color/MID" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
                         android:id="@+id/textView8"

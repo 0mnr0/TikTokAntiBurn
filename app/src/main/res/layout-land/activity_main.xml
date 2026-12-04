@@ -5,7 +5,7 @@
     android:id="@+id/MainAppLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ButtonForeground"
+    android:background="@color/MonetViewDarkBG"
     tools:context=".MainActivity">
 
     <ScrollView
@@ -29,7 +29,7 @@
                 android:layout_marginStart="12dp"
                 android:background="@drawable/verbg"
                 android:padding="6dp"
-                android:textColor="@color/ButtonBackground"
+                android:textColor="@color/SeekBackgroundFilled"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="@+id/imageView3"
                 app:layout_constraintStart_toStartOf="parent"
@@ -60,7 +60,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/github_svgrepo_com"
-                app:tint="@color/ButtonBackground" />
+                app:tint="@color/SeekBackgroundFilled" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayout"
@@ -169,7 +169,7 @@
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
                     android:text="@string/NewUpdateTitle"
-                    android:textColor="@color/ButtonForeground"
+                    android:textColor="@color/SeekFG"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/imageView4"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -204,7 +204,7 @@
                     android:id="@+id/SaveLogs"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:backgroundTint="@color/MID"
+                    android:backgroundTint="@color/DarkABit"
                     android:onClick="ExportLogs"
                     android:padding="15dp"
                     android:text="@string/ExportLogs"
@@ -218,7 +218,7 @@
                     android:id="@+id/clearLogs"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:backgroundTint="@color/MID"
+                    android:backgroundTint="@color/DarkABit"
                     android:onClick="CleanLogs"
                     android:padding="15dp"
                     android:text="@string/ClearLogs"

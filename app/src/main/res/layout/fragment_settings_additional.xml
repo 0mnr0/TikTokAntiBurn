@@ -34,10 +34,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/textView14"
@@ -76,10 +73,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/textView4"
@@ -115,10 +109,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/FullScreenAPIText"
@@ -155,10 +146,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/ToggleBlocksButtonDesc"
@@ -196,10 +184,7 @@
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:thumbTint="@color/SeekBackgroundFilled"
-                    app:trackDecorationTint="@color/SeekBackgroundFilled"
-                    app:trackTint="@color/MID" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/ToggleBlocksSnapDesc"
@@ -237,10 +222,7 @@
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:thumbTint="@color/SeekBackgroundFilled"
-                    app:trackDecorationTint="@color/SeekBackgroundFilled"
-                    app:trackTint="@color/MID" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/ToggleBlocksAutoShowDesc"
@@ -341,10 +323,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/LockThePhoneDesc"
@@ -435,10 +414,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:thumbTint="@color/SeekBackgroundFilled"
-                app:trackDecorationTint="@color/SeekBackgroundFilled"
-                app:trackTint="@color/MID" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/GoogleHelpersText"
